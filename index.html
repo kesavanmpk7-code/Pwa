@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10152b">
+<meta name="description" content="Offline-first Tamil text motion video creator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>Tamil Video Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d33;--panel2:#1d2945;--line:#2d3b5e;--txt:#f5f6ff;--muted:#aeb9d5;--accent:#8d7cff;--teal:#36c8b1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,"Noto Sans Tamil","Latha",sans-serif;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:#10172beF;border-bottom:1px solid var(--line);padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--teal));display:grid;place-items:center;font-size:21px}.brand h1{font-size:16px;margin:0}.brand small{color:var(--muted);font-size:11px}
+.pill{font-size:10px;padding:5px 8px;border:1px solid #3b886f;border-radius:20px;color:#8ff0cf;white-space:nowrap}
+main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+h2{font-size:15px;margin:0 0 10px}label{display:block;font-size:12px;color:var(--muted);margin:11px 0 5px}
+textarea,input,select{width:100%;border:1px solid var(--line);border-radius:11px;background:#0c1428;color:var(--txt);padding:11px;font:inherit}
+textarea{min-height:135px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:white;font-weight:700;font-size:13px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button.good{background:#147d70}button.danger{background:#6b3142}button:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
+.preview{background:#050914;border:1px solid var(--line);border-radius:13px;padding:8px}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#10152b;max-height:65vh;object-fit:contain}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px;gap:8px}
+.scene-list{display:grid;gap:7px}.scene-row{display:flex;gap:8px;align-items:center;background:#0e172b;border:1px solid var(--line);border-radius:11px;padding:9px}.scene-row.active{border-color:var(--accent)}.scene-row button{padding:7px 9px;flex:0 0 auto}.scene-text{font-size:12px;flex:1;min-width:0;overflow-wrap:anywhere}
+.thumb{width:42px;height:42px;object-fit:cover;border-radius:7px;background:#263250}
+.muted{color:var(--muted);font-size:12px}.status{font-size:12px;color:#9ce8cf;min-height:18px;margin-top:8px}
+progress{width:100%;height:8px;accent-color:var(--teal)}
+footer{max-width:1000px;margin:auto;padding:0 14px;color:var(--muted);font-size:11px}
+#installBtn{display:none}
+@media(min-width:760px){main{grid-template-columns: minmax(300px,390px) 1fr;align-items:start}.editor{grid-column:1}.preview-card{grid-column:2;grid-row:1 / span 2}.scenes-card{grid-column:1}.assets-card{grid-column:2}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">▶</div><div><h1>Tamil Video Studio</h1><small>Offline-first Motion Video Creator</small></div></div>
+ <div style="display:flex;gap:7px;align-items:center"><span class="pill" id="netState">OFFLINE READY</span><button id="installBtn" class="secondary">Install</button></div>
+</header>
+<main>
+<section class="card editor">
+<h2>1. தமிழ் உள்ளடக்கம்</h2>
+<label for="script">ஒவ்வொரு பத்தியும் ஒரு காட்சியாகும்</label>
+<textarea id="script">UAN என்றால் என்ன?
+UAN என்பது Universal Account Number ஆகும்.
+இது EPFO உறுப்பினர்களுக்கு வழங்கப்படும் 12 இலக்க எண்.
+ஒரு பணியாளர் பல நிறுவனங்களில் பணிபுரிந்தாலும், அவருக்கு ஒரே UAN இருக்கும்.
+ஒவ்வொரு நிறுவனத்திற்கும் தனித்தனி Member ID இருக்கலாம்.</textarea>
+<div class="grid2">
+ <div><label for="format">Video format</label><select id="format"><option value="portrait">Shorts 9:16</option><option value="landscape">YouTube 16:9</option></select></div>
+ <div><label for="duration">Seconds / scene</label><select id="duration"><option>4</option><option selected>5</option><option>7</option><option>10</option></select></div>
+</div>
+<label for="style">Visual theme</label><select id="style"><option value="cinema">Cinematic</option><option value="blue">Professional blue</option><option value="warm">Warm documentary</option><option value="minimal">Minimal clean</option></select>
+<div class="actions"><button id="makeScenes">Create scenes</button><button id="saveProject" class="secondary">Save project</button></div>
+<p class="muted">No AI voice, no AI image generation and no AI video generation. Uses text, built-in graphic shapes and your own media.</p>
+</section>
+
+<section class="card preview-card">
+<h2>2. Preview</h2>
+<div class="preview"><canvas id="canvas" width="720" height="1280"></canvas><div class="meta"><span id="sceneCount">0 scenes</span><span id="clock">00:00</span></div></div>
+<div class="actions"><button id="prev" class="secondary">← Previous</button><button id="play">▶ Play preview</button><button id="next" class="secondary">Next →</button></div>
+<div class="actions"><button id="export" class="good">Export video</button></div>
+<progress id="progress" value="0" max="100"></progress><div class="status" id="status">Ready. Create scenes to begin.</div>
+<p class="muted">Export is rendered locally in your browser. Keep this page open until export completes.</p>
+</section>
+
+<section class="card scenes-card">
+<h2>3. Scene list</h2><div id="sceneList" class="scene-list"><p class="muted">Create scenes from your text.</p></div>
+</section>
+
+<section class="card assets-card">
+<h2>4. Your photos and music</h2>
+<label for="images">Add your own photos (optional)</label><input id="images" type="file" accept="image/*" multiple>
+<div class="actions"><button id="attachImages" class="secondary">Attach selected photos to scenes</button></div>
+<label for="music">Background music (optional)</label><input id="music" type="file" accept="audio/*">
+<p class="muted">Use media you own or have permission to use. Media stays in this browser's local storage only while the project is saved; large files may exceed phone storage limits.</p>
+<div class="actions"><button id="clearMedia" class="danger">Clear uploaded media</button></div>
+</section>
+</main>
+<footer>
+<p><b>Export note:</b> Most mobile browsers export WebM using MediaRecorder. MP4 export is not guaranteed on every phone/browser; convert the downloaded WebM to MP4 with a trusted local converter if required. This app does not disguise AI content or make claims about platform detection.</p>
+<p>For install: serve this folder from HTTPS or localhost, then use your browser's “Add to Home Screen” / “Install app”. Opening index.html directly may allow editing but does not enable PWA installation or offline caching.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
